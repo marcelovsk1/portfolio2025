@@ -1,38 +1,85 @@
 [
-    {
-      "title": "SwiftUi",
-      "imageSrc": "Skills/swift.png"
-    },
-    {
-      "title": "React.Js",
-      "imageSrc": "Skills/react.png"
-    },
-    {
-      "title": "Shopify Liquid",
-      "imageSrc": "Skills/liquid.png"
-    },
-    {
-      "title": "JavaScript",
-      "imageSrc": "Skills/js.png"
-    },
-    {
-      "title": "Typescript",
-      "imageSrc": "Skills/typescript_logo.svg.png"
-    },
-    {
-      "title": "Python",
-      "imageSrc": "Skills/python.png"
-    },
-    {
-      "title": "C#",
-      "imageSrc": "Skills/csharp.png"
-    },
-    {
-      "title": "Rails",
-      "imageSrc": "Skills/rails.svg"
-    },
-    {
-      "title": "Git",
-      "imageSrc": "Skills/git_icon.png"
-    }
-  ]
+  {
+    "category": "AI",
+    "items": [
+      { "name": "AI agents"},
+      { "name": "LLM evaluation" },
+      { "name": "MCP" },
+      { "name": "RAG" },
+      { "name": "Prompt engineering" }
+    ]
+  },
+  {
+    "category": "API Modeling",
+    "items": [
+      { "name": "Claude", "icon": "claude" },
+      { "name": "ChatGPT", "icon": "chatgpt" },
+      { "name": "Gemini", "icon": "gemini" },
+      { "name": "Claude API", "icon": "anthropic" },
+      { "name": "OpenAI API", "icon": "openai" }
+    ]
+  },
+  {
+    "category": "Languages",
+    "items": [
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "Python", "icon": "python" },
+      { "name": "Swift", "icon": "swift" },
+      { "name": "Ruby", "icon": "ruby" },
+      { "name": "C#", "icon": "csharp" },
+      { "name": "Objective-C", "icon": "objectivec" }
+    ]
+  },
+  {
+    "category": "Frontend & Mobile",
+    "items": [
+      { "name": "React", "icon": "react" },
+      { "name": "Next.js", "icon": "nextjs" },
+      { "name": "SwiftUI", "icon": "swift" },
+      { "name": "Tailwind CSS", "icon": "tailwind" },
+      { "name": "GSAP", "icon": "gsap" }
+    ]
+  },
+  {
+    "category": "E-Commerce",
+    "items": [
+      { "name": "Shopify Liquid", "icon": "shopify" },
+      { "name": "Polaris", "icon": "shopify" },
+      { "name": "Web Components", "icon": "shopify" },
+      { "name": "Theme Development", "icon": "shopify" },
+      { "name": "App Development", "icon": "shopify" },
+      { "name": "Tapcart", "icon": "tapcart" },
+      { "name": "Klaviyo", "icon": "klaviyo" }
+    ]
+  },
+  {
+    "category": "Backend & data",
+    "items": [
+      { "name": "Ruby on Rails", "icon": "rails" },
+      { "name": "Flask", "icon": "flask" },
+      { "name": "Node.js", "icon": "nodejs" },
+      { "name": "GCP", "icon": "gcp" },
+      { "name": "GraphQL", "icon": "graphql" },
+      { "name": "Postgres", "icon": "postgres" },
+      { "name": "Firebase", "icon": "firebase" },
+      { "name": "SQLite", "icon": "sqlite" },
+      { "name": "Neo4j", "icon": "neo4j" }
+    ]
+  },
+  {
+    "category": "Shipping",
+    "items": [
+      { "name": "Git", "icon": "git" },
+      { "name": "GitHub", "icon": "github" },
+      { "name": "Docker", "icon": "docker" },
+      { "name": "Vercel", "icon": "vercel" }
+    ]
+  },
+  {
+    "category": "Game dev",
+    "items": [
+      { "name": "Unity", "icon": "unity" }
+    ]
+  }
+]

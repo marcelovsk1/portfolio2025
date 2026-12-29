@@ -1,0 +1,99 @@
+.orb {
+  /* Ajuste aqui o tamanho da esfera (as cores ficam no SVG em Orb.jsx) */
+  --orb-size: clamp(100px, min(12vw, 17vh), 160px);
+
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 50%;
+  animation: breathe 7s ease-in-out infinite;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Anel de texto em volta da esfera ---------- */
+.withRing {
+  --orb-size: clamp(100px, min(12vw, 17vh), 160px);
+  position: relative;
+  width: calc(var(--orb-size) * 1.62);
+  height: calc(var(--orb-size) * 1.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: spin 32s linear infinite;
+}
+
+.ringText {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  fill: #111;
+}
+
+.center {
+  position: relative;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A nuvem desliza na diagonal e gira de leve, indo e voltando */
+.drift {
+  transform-origin: 100px 100px;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(-10px, 14px) rotate(-3deg);
+  }
+  50% {
+    transform: translate(6px, -4px) rotate(2deg);
+  }
+  100% {
+    transform: translate(12px, -14px) rotate(-1deg);
+  }
+}
+
+/* "Respiração" bem sutil */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* Menos movimento: tudo parado */
+.still,
+.still .drift,
+.still .ring,
+.still .orb {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .drift,
+  .ring {
+    animation: none;
+  }
+}

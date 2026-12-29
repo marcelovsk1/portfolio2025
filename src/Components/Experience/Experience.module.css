@@ -1,399 +1,249 @@
+/* Mesmo padrão visual da seção Skills (Skills.module.css) */
 .container {
-    max-width: 1200px;
-    margin: 50px auto;
-    padding: 20px;
-    background: #fff;
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin: 80px auto 0;
+  padding: 20px 0;
+  box-sizing: border-box;
+  background: #fff;
+  text-align: left;
+}
+
+.title {
+  font-size: 4.5rem;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  color: #000;
+  margin: 0 0 24px;
+}
+
+/* Abas Work / Education */
+.tabs {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tab:focus {
+  outline: none;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #3f9fe2;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.tab:hover {
+  color: #000;
+}
+
+.activeTab {
+  color: #000;
+  font-weight: 700;
+}
+
+/* Linha preta grossa, como na Skills */
+.list {
+  border-top: 3px solid #000;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Desktop: período/local e skills na coluna da esquerda; conteúdo à direita */
+.row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "meta body"
+    "skills body";
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 14px;
+  padding: 32px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.meta {
+  grid-area: meta;
+}
+
+.body {
+  grid-area: body;
+}
+
+/* Skills usadas na experiência (chips do componente SkillChip) */
+.skills {
+  grid-area: skills;
+}
+
+/* Coluna da esquerda: período e local */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.period {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.location {
+  font-size: 0.9rem;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* Coluna da direita: empresa, cargo e descrição */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.role {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.3;
+}
+
+.organisation {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Espaço entre parágrafos quando há mais de um texto na experiência */
+.description + .description {
+  margin-top: 12px;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.075rem;
+  line-height: 1.7;
+  color: #333;
+  max-width: 75ch;
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin-top: 40px;
+    padding: 16px 0;
+  }
+
   .title {
-    text-align: center;
-    font-size: 4rem;
-    color: #333;
-    margin-bottom: 30px;
-    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
   }
-  
-  .buttonContainer {
-    display: flex;
-    justify-content: start;
-    gap: 10px;
-    margin-bottom: 20px;
-    position: relative;
-  }
-  
-  /* Barra deslizante abaixo dos botões */
-  .buttonContainer::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    height: 3px;
-    width: 50%;
-    background-color: #6200ea;
-    transform: translateX(0);
-    transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
-    left: 0;
-  }
-  
-  /* Mover a barra para a direita quando Education está ativo */
-  .education .buttonContainer::after {
-    transform: translateX(100%);
-  }
-  
-  .toggleButton {
-    background-color: transparent;
-    color: #333;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-    font-weight: 500;
-    font-size: 1rem;
-    flex: 1;
-    z-index: 1;
-  }
-  
-  .toggleButton:hover {
-    background-color: rgba(98, 0, 234, 0.05);
-    color: #6200ea;
-  }
-  
-  .activeButton {
-    color: #6200ea;
-    font-weight: 700;
-    /* Sem background para um visual mais limpo */
-    border: none;
-    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-  }
-  
-  .activeButton:hover {
-    background-color: rgba(98, 0, 234, 0.05);
-  }
-  
-  .contentContainer {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  
-  .skills {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+
+  .tabs {
     gap: 20px;
-  }
-  
-  .history {
-    flex: 2;
-    display: flex;
-    flex-direction: column;
-    /* gap: 20px; */
-    position: relative;
-    min-height: 300px; 
-  }
-  
-  /* Classes para animação do conteúdo */
-  .workExperience .historyCard,
-  .education .historyCard {
-    animation: fadeIn 0.5s ease-in-out forwards;
-  }
-  
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    transition: transform 0.3s ease, border 0.3s ease;
-  }
-  
-  .historyCard {
-    background: #fff;
-    margin-top: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    text-align: start;
-    transition: transform 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
-    /* box-shadow: 0 2px 5px rgba(0,0,0,0.05); */
-  }
-  
-  .card:hover,
-  .historyCard:hover {
-    border: 1px solid #6200ea;
-    transform: translateY(-3px);
-    /* box-shadow: 0 5px 15px rgba(98, 0, 234, 0.1); */
-  }
-  
-  .cardImage {
-    width: 80px;
-    height: 80px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .cardImage img {
-    max-width: 100%;
-    max-height: 100%;
-  }
-  
-  .cardTitle {
-    font-size: .9rem;
-    font-weight: 500;
-    color: #333;
-    text-align: center;
-  }
-  
-  .historyCardHeader {
-    display: flex;
-    color: #333;
-    align-items: center;
-    gap: 15px;
     margin-bottom: 10px;
   }
-  
-  .historyCardHeader img {
-    height: 90px;
-    border-radius: 10px;
-    border: 1px solid #ddd;
+
+  .tab {
+    font-size: 0.9rem;
   }
-  
-  .historyCardHeader h3 {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin: 0;
+
+  .list {
+    border-top-width: 2px;
   }
-  
-  .historyCardHeader p {
-    font-size: .9rem;
+
+  /* Empilha: período/local em cima, como rótulo; conteúdo embaixo */
+  /* Mobile: período em cima, conteúdo no meio, skills no fim */
+  .row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "meta"
+      "body"
+      "skills";
+    row-gap: 12px;
+    padding: 22px 0;
+  }
+
+  .meta {
+    gap: 2px;
+    padding-top: 0;
+  }
+
+  .period {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: #666;
-    margin: 0;
   }
-  
-  .historyCardHeader span {
-    position: relative;
-    top: -10px;
-    font-size: .9rem;
-    color: #888;
-  }
-  
-  .historyCard ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-  
-  .historyCard ul li {
-    font-size: .9rem;
-    color: #555;
-    margin-bottom: 5px;
-    padding-top: 5px;
-  }
-  
-  @media (max-width: 768px) {
-  
-    .container {
-      max-width: 1200px;
-      margin: 50px auto;
-      position: relative;
-      top: -50px;
-      /* padding: 20px; */
-      background: #fff;
-    }
-  
-    .title {
-      text-align: center;
-      font-size: 2.5rem;
-      color: #333;
-      margin-bottom: 30px;
-      font-weight: 700;
-    }
-  
-    .contentContainer {
-      flex-direction: column;
-      gap: 20px;
-    }
-  
-    .buttonContainer {
-      display: flex;
-      justify-content: center;
-      padding-top: 1rem;
-      /* margin-bottom: 30px; */
-      width: 100%;
-      position: relative;
-      border-bottom: none;
-    }
-    
-    /* Remover a barra deslizante original para mobile */
-    .buttonContainer::after {
-      display: none;
-    }
-    
-    .toggleButton {
-      font-size: 0.9rem;
-      padding: 10px 0;
-      width: 45%;
-      border: none;
-      position: relative;
-      margin: 0 5px;
-      background: transparent;
-      color: #777;
-    }
-    
-    .toggleButton::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -5px;
-      width: 100%;
-      height: 3px;
-      background-color: transparent;
-      transition: background-color 0.3s ease;
-    }
 
-    .activeButton:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-      }
-    
-    .activeButton {
-      font-size: 0.9rem;
-      color: #6200ea;
-      font-weight: 700;
-    }
-    
-    .activeButton::after {
-      background-color: #6200ea;
-    }
+  .location {
+    font-size: 0.75rem;
+    color: #999;
+  }
 
-    .skills {
-      grid-template-columns: repeat(3, 1fr); 
-      gap: 15px; 
-    }
-  
-    .card {
-      padding: 10px; 
-    }
-  
-    .cardImage {
-      width: 70px; 
-      height: 70px;
-      position: relative;
-      top: 10px;
-    }
-  
-    .cardTitle {
-      font-size: 0.8rem;
-      padding-top: .5rem;
-    }
-  
-    .historyCardHeader img {
-      height: 60px;
-      border-radius: 8px;
-    }
-    
-    .historyCardHeader h3 {
-      font-size: .9rem;
-      font-weight: bold;
-      margin: 0;
-    }
-    
-    .historyCardHeader p {
-      font-size: .7rem;
-      color: #666;
-      margin: 0;
-    }
-  
-    .historyCardHeader span {
-      position: relative;
-      top: 0px;
-      font-size: .7rem;
-      color: #888;
-    }
-  
-    .historyCard ul li {
-      font-size: .8rem;
-      color: #555;
-      margin-bottom: 5px;
-      padding-top: 5px;
-    }
-    
-    /* Ajustar a altura mínima do conteúdo no mobile */
-    .history {
-      min-height: 200px;
-    }
-    
-    /* Melhorar o visual do card no mobile */
-    .historyCard {
-      margin-bottom: 15px;
-      padding: 12px;
-    }
+  .header {
+    gap: 12px;
+    margin-bottom: 10px;
   }
-  
-  .contentWrapper {
-    position: relative;
-    overflow: hidden;
-    transition: max-height 0.7s ease-in-out;
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
   }
-  
-  .collapsed {
-    max-height: 500px; /* Altura para mostrar ~2.5 cards */
+
+  .role {
+    font-size: 1.05rem;
   }
-  
-  .collapsed::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 150px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 90%);
-    pointer-events: none;
+
+  .organisation {
+    font-size: 0.9rem;
   }
-  
-  .seeMoreButton {
-    display: block;
-    margin: 20px auto 0;
-    background-color: #eeeeee;
-    color: #383838;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border: none;
-    padding: 10px 25px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: background-color 0.3s, transform 0.2s;
+
+  .description {
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
-  
-  .seeMoreButton:hover {
-    background-color: #3700b3;
-    color: #fff;
-    transform: translateY(-2px);
-  }
-  
-  .locationContainer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 4px 0;
-  }
-  
+}

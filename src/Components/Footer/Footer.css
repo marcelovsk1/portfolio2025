@@ -13,7 +13,8 @@
   
   .footer-container {
     width: 100%;
-    max-width: 1200px; 
+    max-width: var(--section-max-width);
+    box-sizing: border-box;
     text-align: center;
     padding: 0 20px;
   }
@@ -42,7 +43,6 @@
   
   .footer-copyright {
     font-size: 0.9rem;
-    padding-top: 2rem;
     color: #666;
   }
   
@@ -64,7 +64,6 @@
   
     .footer-copyright {
       font-size: 0.7rem;
-      padding-top: 2rem;
       color: #666;
     }
     

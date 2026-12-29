@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #333;
+  padding: 0.45em 0.7em;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  display: block;
+  transform: translateY(-0.04em);
+}

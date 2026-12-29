@@ -1,61 +1,96 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './About.css';
-import eu from '../../../src/img/EUU.jpg';
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./About.css";
+import eu from "../../img/EUU.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Fatos rápidos exibidos abaixo do texto (mesmo estilo de linhas da seção Skills)
+const FACTS = [
+  { label: "Currently", value: "Shopify Developer at Abra · LLM Trainer at Revelo" },
+  { label: "Studying", value: "Master's in Software Engineering at USP" },
+  { label: "Background", value: "Le Wagon Montréal · Business Administration" },
+];
 
 const About = () => {
   const textRef = useRef(null);
   const imageRef = useRef(null);
 
   useEffect(() => {
-    gsap.fromTo(textRef.current,
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.5,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: textRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
+    const animations = [
+      gsap.fromTo(
+        textRef.current,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: { trigger: textRef.current, start: "top 85%" },
         }
-      }
-    );
+      ),
+      gsap.fromTo(
+        imageRef.current,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          delay: 0.15,
+          ease: "power3.out",
+          scrollTrigger: { trigger: imageRef.current, start: "top 85%" },
+        }
+      ),
+    ];
 
-    gsap.fromTo(imageRef.current,
-      { opacity: 0, x: 50 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 1.5,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: imageRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        }
-      }
-    );
+    return () => animations.forEach((animation) => animation.kill());
   }, []);
 
   return (
-    <section className='aboutSection' id="about">
-      <div className="about-container">
-        <div className="about-left" ref={textRef}>
-          <h2 className="about-title">Who's This?</h2>
-          <p className="about-text">
-            As a <span>Software Developer</span> graduated from <span>Le Wagon Montreal,</span> I bring a strong foundation in full-stack development with expertise in modern web technologies. <br /><br />
-            Currently, I am pursuing an <span>MBA in Software Engineering</span> at <span>USP,</span> continuously expanding my technical knowledge and engineering skills to build robust and scalable applications. <br /><br />
-            <span id='span-mobile'>My passion for coding and problem-solving drives me to create innovative solutions that balance clean code, efficiency, and user experience.</span> 
+    <section className="aboutSection" id="about">
+      <h2 className="about-title">Nice to Meet You</h2>
+
+      <div className="about-grid sky-rule">
+        <div className="about-content" ref={textRef}>
+          <p className="about-lead">
+            I'm a software developer who loves building products where clean code meets good
+            user experience.
           </p>
+
+          <p className="about-text">
+            I graduated from <strong>Le Wagon Montréal</strong> with a strong foundation in
+            full-stack development, and today I work across Shopify, React, Swift and AI.
+          </p>
+          <p className="about-text">
+            Most of my day-to-day is on <strong>Shopify</strong>. As a Shopify Developer at Abra, I
+            build theme customizations, dynamic pricing and onboarding tools that automate store
+            setup — and I've shipped custom themes, sections and Polaris apps with Liquid, Web
+            Components, Tapcart and Klaviyo.
+          </p>
+          <p className="about-text">
+            On the AI side, I work as an <strong>LLM Trainer</strong> at Revelo, helping
+            post-train large models through response evaluation, SFT, RLHF and DPO. I also build
+            with AI — from AI agents and RAG to MCP integrations with the Claude and OpenAI APIs.
+          </p>
+          <p className="about-text">
+            I'm currently pursuing a <strong>Master's in Software Engineering at USP</strong>,
+            expanding my engineering skills to build robust and scalable applications.
+          </p>
+
+          <dl className="about-facts">
+            {FACTS.map((fact) => (
+              <div key={fact.label} className="about-fact">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="about-right">
-          <img src={eu} alt="About Me" className="about-photo" ref={imageRef} />
-        </div>
+
+        <figure className="about-figure" ref={imageRef}>
+          <img src={eu} alt="Marcelo Amaral" className="about-photo" />
+        </figure>
       </div>
     </section>
   );
