@@ -23,7 +23,7 @@ const Intro = () => {
         ))}
       </h1>
 
-      <p className="intro-subtitle">Software developer building web apps, E-Commerce stores &amp; AI tools</p>
+      <p className="intro-subtitle">Software developer building web apps, E&#8209;Commerce stores &amp; AI tools</p>
 
       {/* Indicador de rolagem: leva para a próxima seção */}
       <a href="#about" className="intro-scroll" aria-label="Scroll to next section">

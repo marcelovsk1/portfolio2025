@@ -164,8 +164,9 @@
   .intro-subtitle {
     margin-top: 24px;
     font-size: 0.7rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     line-height: 1.6;
-    max-width: 30ch;
+    max-width: none;
+    text-wrap: balance;
   }
 }
