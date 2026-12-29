@@ -1,90 +1,167 @@
-.about-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    background: #f0f0f0;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
-    gap: 50px;
-    max-width: var(--section-max-width);
-    box-sizing: border-box;
-    margin: auto;
+/* Mesmo padrão visual das seções Skills e Knowledge */
+.aboutSection {
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin: 80px auto 0;
+  padding: 20px 0;
+  box-sizing: border-box;
+  text-align: left;
+  color: #000;
+}
+
+.about-title {
+  font-size: 4.5rem;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  color: #000;
+  margin: 0 0 30px;
+}
+
+/* Linha preta grossa + duas colunas: texto e foto */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 40px;
+  border-top: 3px solid #000;
+}
+
+.about-lead {
+  margin: 0 0 28px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  color: #000;
+}
+
+.about-text {
+  margin: 0 0 18px;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #444;
+  max-width: 60ch;
+}
+
+.about-text strong {
+  font-weight: 700;
+  color: #000;
+}
+
+/* Fatos rápidos em linhas, como as categorias da Skills */
+.about-facts {
+  margin: 36px 0 0;
+  border-top: 1px solid #ddd;
+}
+
+.about-fact {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.about-fact dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
+  line-height: 1.6;
+}
+
+.about-fact dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #000;
+}
+
+/* Foto */
+.about-figure {
+  margin: 0;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  filter: saturate(0.92);
+  transition: filter 0.4s ease;
+}
+
+.about-photo:hover {
+  filter: saturate(1.05);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .about-grid {
+    gap: 40px;
   }
-  
-  .about-left, .about-right {
-    flex: 1;
+
+  .about-lead {
+    font-size: 1.5rem;
   }
-  
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .aboutSection {
+    margin-top: 40px;
+    padding: 16px 0;
+  }
+
   .about-title {
-    font-size: 60px;
-    text-align: left;
-    font-weight: 700;
-    margin-bottom: 30px;
-    color: #2c3e50;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
   }
-  
-  .about-text {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #4a4a4a;
-    text-align: justify;
+
+  /* Foto em cima, texto embaixo */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 24px;
+    border-top-width: 2px;
   }
-  
-  .about-text span {
-    font-weight: 600;
-    color: black;
+
+  .about-figure {
+    order: -1;
   }
-  
-  #span-mobile {
-    font-weight: 500;
-  }
-  
+
   .about-photo {
-    max-width: 100%;
-    max-height: 700px;
-    height: auto;
-    border-radius: 20px;
-    border: 1px solid #333;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
   }
-  
-  
-  @media screen and (max-width: 768px) {
-  
-    .aboutSection {
-      padding-top: 1rem;
-    }
-  
-    .about-container {
-      flex-direction: column-reverse; 
-      text-align: center;
-      gap: 15px; 
-      padding: 30px;
-    }
-  
-    .about-title {
-      font-size: 40px;
-      text-align: center;
-      font-size: 2rem;
-      margin-top: 10px; 
-    }
-  
-    .about-text {
-      font-size: 16px;
-      line-height: 1.6;
-      text-align: center; 
-    }
-  
-    #span-mobile {
-      display: none;
-    }
-  
-    .about-photo {
-      max-width: 60%;
-      border-radius: 20px;
-      margin-bottom: -5px; 
-    }
+
+  .about-lead {
+    font-size: 1.25rem;
+    margin-bottom: 18px;
   }
-  
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .about-facts {
+    margin-top: 24px;
+  }
+
+  .about-fact {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 12px 0;
+  }
+
+  .about-fact dd {
+    font-size: 0.95rem;
+  }
+}

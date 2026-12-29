@@ -6,9 +6,9 @@ import skillIcons from "../../utils/skillIcons";
 const Skills = () => {
   return (
     <section className={styles.container} id="skills">
-      <h2 className={styles.title}>Skills</h2>
+      <h2 className={styles.title}>My Stack</h2>
 
-      <div className={styles.list}>
+      <div className={`${styles.list} sky-rule`}>
         {skillGroups.map((group) => (
           <div key={group.category} className={styles.row}>
             <h3 className={styles.category}>{group.category}</h3>

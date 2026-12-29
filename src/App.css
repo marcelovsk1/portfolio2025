@@ -13,6 +13,19 @@
   }
 }
 
+/* Espaço reservado para a sidebar flutuante (esquerda no desktop, rodapé no mobile) */
+@media (min-width: 769px) {
+  .App {
+    padding-left: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .App {
+    padding-bottom: 80px;
+  }
+}
+
 .App-header > div {
   width: 100%;
 }

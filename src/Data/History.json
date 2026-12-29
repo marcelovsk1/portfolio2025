@@ -6,7 +6,8 @@
     "startDate": "Jun, 2025",
     "endDate": "Present",
     "experiences": [
-      "Responsible for implementing technical solutions on the Shopify platform, with a focus on automation and theme customization. Tasks include building dynamic pricing schemas, handling technical support inquiries via chat and email, and developing onboarding tools to streamline store setup and reduce manual processes."
+      "Working on the development of Abra's Shopify App, building its admin interface with Shopify Polaris and Web Components to deliver a native, consistent experience for merchants inside the Shopify admin.",
+      "I'm also responsible for implementing technical solutions on the Shopify platform, with a focus on automation and theme customization. Tasks include building dynamic pricing schemas, handling technical support inquiries via chat and email, and developing onboarding tools to streamline store setup and reduce manual processes."
     ],
     "imageSrc": "Skills/abra.png",
     "skills": [
@@ -15,7 +16,9 @@
       "Polaris",
       "Web Components",
       "React",
-      "JavaScript"
+      "JavaScript",
+      "GCP",
+      "GraphQL"
     ]
   },
   {
@@ -33,6 +36,8 @@
       "SFT",
       "RLHF",
       "DPO",
+      "React",
+      "JavaScript",
       "Next.js",
       "Tailwind CSS"
     ]
@@ -54,7 +59,8 @@
       "App Development",
       "Next.js",
       "JavaScript",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Neo4j"
     ]
   },
   {

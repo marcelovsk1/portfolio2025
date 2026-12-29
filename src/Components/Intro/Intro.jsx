@@ -1,53 +1,37 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import "./Intro.css";
-import Bird from "../../img/birds.JPG";
+import Orb from "../Orb/Orb";
 
-const textArray = ["<h1>Welcome</h1>", 
-  "console.log('Hi Visitor!')", 
-  "print('my portfolio')",];
+const HEADLINE = ["Code.", "Commerce.", "AI."];
 
 const Intro = () => {
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const typingSpeed = 100; 
-  const deletingSpeed = 50; 
-  const delayBetweenWords = 1000;
-
-  useEffect(() => {
-    const currentText = textArray[index];
-
-    if (isDeleting) {
-      if (charIndex > 0) {
-        setTimeout(() => setCharIndex((prev) => prev - 1), deletingSpeed);
-      } else {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % textArray.length); 
-      }
-    } else {
-      if (charIndex < currentText.length) {
-        setTimeout(() => setCharIndex((prev) => prev + 1), typingSpeed);
-      } else {
-        setTimeout(() => setIsDeleting(true), delayBetweenWords);
-      }
-    }
-
-    setText(currentText.substring(0, charIndex));
-  }, [charIndex, index, isDeleting]);
-
   return (
     <section className="intro-section" id="intro">
-      <h1 className="intro-title">{text}<span className="cursor">|</span></h1>
-
-      <div className="intro-image-container">
-        <img
-          src={Bird}
-          alt="Bird"
-          className="intro-image"
-        />
-        <p className="image-caption">This photo was taken by me in January 2017</p>
+      <div className="intro-orb">
+        <Orb ringText="Software developer · Web apps · Stores · AI tools · " />
       </div>
+
+      <h1 className="intro-title">
+        {HEADLINE.map((line, index) => (
+          <span
+            key={line}
+            className="intro-line"
+            style={{ animationDelay: `${0.1 + index * 0.12}s` }}
+          >
+            {line}
+          </span>
+        ))}
+      </h1>
+
+      <p className="intro-subtitle">Software developer building web apps, stores &amp; AI tools</p>
+
+      {/* Indicador de rolagem: leva para a próxima seção */}
+      <a href="#about" className="intro-scroll" aria-label="Scroll to next section">
+        <span className="intro-scroll-mouse" aria-hidden="true">
+          <span className="intro-scroll-wheel" />
+        </span>
+        <span className="intro-scroll-label">Scroll</span>
+      </a>
     </section>
   );
 };

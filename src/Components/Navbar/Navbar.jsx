@@ -1,80 +1,94 @@
-import { useState, useEffect, useRef } from "react";
-import "./Navbar.css";
-// import Sidebar from "../Sidebar/Sidebar"; 
+import React, { useEffect, useState } from "react";
+import {
+  LuHouse,
+  LuUserRound,
+  LuLayers,
+  LuBriefcaseBusiness,
+  LuLinkedin,
+  LuGithub,
+} from "react-icons/lu";
+import styles from "./Navbar.module.css";
+import Orb from "../Orb/Orb";
 
+const LINKS = [
+  { id: "intro", label: "Home", Icon: LuHouse },
+  { id: "about", label: "About", Icon: LuUserRound },
+  { id: "skills", label: "Stack", Icon: LuLayers },
+  { id: "experience", label: "Experience", Icon: LuBriefcaseBusiness },
+];
+
+const SOCIALS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/marceloamaralalves/", Icon: LuLinkedin },
+  { label: "GitHub", href: "https://github.com/marcelovsk1", Icon: LuGithub },
+];
+
+/*
+ * Sidebar flutuante: vertical à esquerda no desktop, vira uma barra horizontal
+ * no rodapé da tela no mobile. O nome de cada link aparece numa etiqueta no hover.
+ */
 const Navbar = () => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef(null);
+  const [active, setActive] = useState("intro");
 
+  // Marca a seção que está no meio da tela
   useEffect(() => {
-    let lastScrollY = window.scrollY;
+    const sections = LINKS.map((link) => document.getElementById(link.id)).filter(Boolean);
 
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsVisible(!(currentScrollY > lastScrollY && currentScrollY > 50));
-      lastScrollY = currentScrollY;
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    if (isMenuOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    } else {
-      document.removeEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isMenuOpen]);
-
   return (
-    <>
-      <nav className={`navbar ${isVisible ? "visible" : "hidden"} ${isMenuOpen ? "menu-open" : ""}`} ref={menuRef}>
-        <div className="nav-container">
-          {/* Logo responsivo */}
-          <a href="#intro" className="intro-mobile" style={{ color: "#5500ff" }}>{"</>"}</a>
-          
-          {/* Hamburger menu para mobile - versão aprimorada */}
-          <button 
-            className={`menu-toggle ${isMenuOpen ? 'active' : ''}`} 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <span className="menu-line"></span>
-            <span className="menu-line"></span>
-            <span className="menu-line"></span>
-          </button>
+    <nav className={styles.nav} aria-label="Main">
+      <a href="#intro" className={styles.logo} aria-label="Back to top">
+        <Orb size="40px" />
+      </a>
 
-          {/* Links */}
-          <ul className={`nav-links ${isMenuOpen ? "open" : ""}`}>
-            <li><a href="#intro" className="intro-desk" style={{ color: "#5500ff" }}>{"</>"}</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Knowledge</a></li>
-            {/* <li><a href="#playground">Playground</a></li> */}
-            <li><a href="https://github.com/marcelovsk1">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/marceloamaralalves/">LinkedIn</a></li>
+      <span className={styles.divider} aria-hidden="true" />
 
-            {/* AI Friend Link */}
-            {/* <li>
-              <a href="#" className="ai-friend-link" onClick={(e) => { e.preventDefault(); setIsSidebarOpen(true); }}>
-                AI Friend 🤖
-              </a>
-            </li> */}
-          </ul>
-        </div>
-      </nav>
+      <ul className={styles.links}>
+        {LINKS.map(({ id, label, Icon }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              className={`${styles.item} ${active === id ? styles.active : ""}`}
+              aria-label={label}
+              aria-current={active === id ? "true" : undefined}
+            >
+              <Icon className={styles.icon} aria-hidden="true" />
+              <span className={styles.tooltip}>{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-      {/* Sidebar */}
-      {/* <Sidebar isSidebarOpen={isSidebarOpen} closeSidebar={() => setIsSidebarOpen(false)} /> */}
-    </>
+      <span className={styles.divider} aria-hidden="true" />
+
+      <ul className={styles.links}>
+        {SOCIALS.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.item}
+              aria-label={label}
+            >
+              <Icon className={styles.icon} aria-hidden="true" />
+              <span className={styles.tooltip}>{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 };
 

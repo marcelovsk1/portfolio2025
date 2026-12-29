@@ -25,6 +25,10 @@ import {
   SiDocker,
   SiPostgresql,
   SiWordpress,
+  SiNodedotjs,
+  SiNeo4J,
+  SiGooglecloud,
+  SiGraphql,
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 import { DiApple } from "react-icons/di";
@@ -69,6 +73,10 @@ const skillIcons = {
   firebase: { Icon: SiFirebase, color: "#FFA000" },
   sqlite: { Icon: SiSqlite, color: "#003B57" },
   postgres: { Icon: SiPostgresql, color: "#4169E1" },
+  nodejs: { Icon: SiNodedotjs, color: "#5FA04E" },
+  neo4j: { Icon: SiNeo4J, color: "#4581C3" },
+  gcp: { Icon: SiGooglecloud, color: "#4285F4" },
+  graphql: { Icon: SiGraphql, color: "#E10098" },
   rails: { Icon: SiRubyonrails, color: "#D30001" },
   claude: { Icon: SiClaude, color: "#D97757" },
   chatgpt: { Icon: BsOpenai, color: "#10A37F" },

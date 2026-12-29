@@ -16,7 +16,7 @@ const Experience = () => {
 
   return (
     <section className={styles.container} id="experience">
-      <h2 className={styles.title}>Knowledge</h2>
+      <h2 className={styles.title}>Cool Stuff So Far</h2>
 
       <div className={styles.tabs} role="tablist">
         {TABS.map((tab) => (
@@ -34,7 +34,7 @@ const Experience = () => {
       </div>
 
       {/* A key força a re-montagem da lista, disparando a animação de entrada a cada troca de aba */}
-      <ol className={styles.list} key={activeTab}>
+      <ol className={`${styles.list} sky-rule`} key={activeTab}>
         {data.map((item) => (
           <li key={`${item.organisation}-${item.role}`} className={styles.row}>
             <div className={styles.meta}>

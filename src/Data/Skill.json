@@ -57,9 +57,14 @@
     "category": "Backend & data",
     "items": [
       { "name": "Ruby on Rails", "icon": "rails" },
+      { "name": "Flask", "icon": "flask" },
+      { "name": "Node.js", "icon": "nodejs" },
+      { "name": "GCP", "icon": "gcp" },
+      { "name": "GraphQL", "icon": "graphql" },
       { "name": "Postgres", "icon": "postgres" },
       { "name": "Firebase", "icon": "firebase" },
-      { "name": "SQLite", "icon": "sqlite" }
+      { "name": "SQLite", "icon": "sqlite" },
+      { "name": "Neo4j", "icon": "neo4j" }
     ]
   },
   {
