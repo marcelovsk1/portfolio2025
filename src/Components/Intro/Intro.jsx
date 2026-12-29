@@ -8,7 +8,7 @@ const Intro = () => {
   return (
     <section className="intro-section" id="intro">
       <div className="intro-orb">
-        <Orb ringText="Software developer · Web apps · Stores · AI tools · " />
+        <Orb ringText="Software developer · Web apps · E-Commerce stores · AI tools · " />
       </div>
 
       <h1 className="intro-title">
