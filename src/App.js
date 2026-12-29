@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from "react";
 import Navbar from "./Components/Navbar/Navbar";
 import Intro from "./Components/Intro/Intro";
 import About from "./Components/About/About";
+import Skills from "./Components/Skills/Skills";
 import Experience from "./Components/Experience/Experience";
-import Projects from "./Components/Projects/Projects";
+// import Projects from "./Components/Projects/Projects"; // seção Playground desativada
 import Footer from "./Components/Footer/Footer";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -57,11 +58,16 @@ function App() {
           <About />
         </div>
         <div>
+          <Skills />
+        </div>
+        <div>
           <Experience />
         </div>
+        {/* Seção Playground desativada por enquanto
         <div>
           <Projects />
         </div>
+        */}
       </header>
       <div>
         <Footer />

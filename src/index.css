@@ -1,5 +1,9 @@
+
 :root
 {
+  /* Largura padrão de todas as seções da página */
+  --section-max-width: 1200px;
+
   --yellow: #F5C32C;
     --red : #ef3c36;
     --black : #242D49;

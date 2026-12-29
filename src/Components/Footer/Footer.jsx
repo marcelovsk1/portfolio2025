@@ -14,7 +14,7 @@ const Footer = () => {
             LinkedIn
           </a>
         </div>
-        <p className="footer-copyright">© 2025 Marcelo Amaral. All rights reserved.</p>
+        <p className="footer-copyright">© 2027 Marcelo Amaral. All rights reserved.</p>
       </div>
     </footer>
   );

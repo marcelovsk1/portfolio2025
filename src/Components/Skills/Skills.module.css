@@ -1,0 +1,135 @@
+.container {
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin: 80px auto 0;
+  padding: 20px 0;
+  box-sizing: border-box;
+  background: #fff;
+  text-align: left;
+}
+
+.title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  color: #000;
+  margin: 0 0 30px;
+}
+
+/* Linha preta grossa abaixo do título */
+.list {
+  border-top: 3px solid #000;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: start;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.category {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.6;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.05rem;
+  color: #222;
+  line-height: 1;
+  padding: 0.3em 0;
+}
+
+/* Tamanho em "em" para acompanhar a fonte; o ajuste vertical compensa
+   o espaço de descendentes da Merriweather e centraliza o ícone nas letras. */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  display: block;
+  transform: translateY(-0.04em);
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin-top: 40px;
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .list {
+    border-top-width: 2px;
+  }
+
+  /* Categoria em cima, chips embaixo */
+  .row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .category {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666;
+    line-height: 1.2;
+  }
+
+  .items {
+    gap: 8px;
+  }
+
+  /* Cada skill vira um chip compacto */
+  .item {
+    font-size: 0.85rem;
+    gap: 0.45em;
+    padding: 0.5em 0.8em;
+    background: #fafafa;
+    border: 1px solid #e6e6e6;
+    border-radius: 999px;
+  }
+
+  .icon {
+    width: 1.05em;
+    height: 1.05em;
+  }
+}
+
+@media (max-width: 380px) {
+  .title {
+    font-size: 2.1rem;
+  }
+
+  .items {
+    gap: 6px;
+  }
+
+  .item {
+    font-size: 0.8rem;
+    padding: 0.45em 0.7em;
+  }
+}

@@ -8,7 +8,15 @@
     "experiences": [
       "Responsible for implementing technical solutions on the Shopify platform, with a focus on automation and theme customization. Tasks include building dynamic pricing schemas, handling technical support inquiries via chat and email, and developing onboarding tools to streamline store setup and reduce manual processes."
     ],
-    "imageSrc": "Skills/abra.png"
+    "imageSrc": "Skills/abra.png",
+    "skills": [
+      "Shopify Liquid",
+      "App Development",
+      "Polaris",
+      "Web Components",
+      "React",
+      "JavaScript"
+    ]
   },
   {
     "role": "LLM Trainer",
@@ -19,28 +27,50 @@
     "experiences": [
       "Working on Large Multimodal Model (LMM) training projects, supporting the post-training phase of AI models through data curation, response evaluation, and quality review. Involved in tasks related to Supervised Fine-Tuning (SFT), Reinforcement Learning from Human Feedback (RLHF), and Direct Preference Optimization (DPO)."
     ],
-    "imageSrc": "Skills/revelo.png"
+    "imageSrc": "Skills/revelo-2026.png",
+    "skills": [
+      "LLM evaluation",
+      "SFT",
+      "RLHF",
+      "DPO",
+      "Next.js",
+      "Tailwind CSS"
+    ]
   },
-    {
-      "role": "Software Developer",
-      "organisation": "Evry Jewels",
-      "location": "Montréal, QC, Canada - On-site",
-      "startDate": "Jul, 2024",
-      "endDate": "May, 2025",
-      "experiences": [
-        "Developing internal solutions using Shopify and Shopify Polaris, focusing on building customized and optimized apps tailored to the company’s needs. I also use Next.js and JavaScript to create internal software that enhances operational efficiency and improves user experience. Always committed to best development practices and technological innovation."
-      ],
-      "imageSrc": "Skills/evryj.png"
-    },
-    {
-      "role": "Software Developer Intern",
-      "organisation": "Trendit - Top Events Live Ranking",
-      "location": "Montréal, QC, Canada - Hybrid",
-      "startDate": "Dec, 2023",
-      "endDate": "Jul, 2024",
-      "experiences": [
-        " I developed and improved the app's functionality and user experience by implementing updates. I also created scraper robots to collect event data from various sources and update the app's database. This included writing efficient code to handle large volumes of data with accuracy and reliability."
-      ],
-      "imageSrc": "Skills/trendit_img.png"
-    }
-  ]
+  {
+    "role": "Software Developer",
+    "organisation": "Evry Jewels",
+    "location": "Montréal, QC, Canada - On-site",
+    "startDate": "Jul, 2024",
+    "endDate": "May, 2025",
+    "experiences": [
+      "Developing internal solutions using Shopify and Shopify Polaris, focusing on building customized and optimized apps tailored to the company’s needs. I also use Next.js and JavaScript to create internal software that enhances operational efficiency and improves user experience. Always committed to best development practices and technological innovation."
+    ],
+    "imageSrc": "Skills/evryjewels.jpeg",
+    "skills": [
+      "Shopify Liquid",
+      "Polaris",
+      "Theme Development",
+      "App Development",
+      "Next.js",
+      "JavaScript",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "role": "Software Developer Intern",
+    "organisation": "Trendit - Top Events Live Ranking",
+    "location": "Montréal, QC, Canada - Hybrid",
+    "startDate": "Dec, 2023",
+    "endDate": "Jul, 2024",
+    "experiences": [
+      " I developed and improved the app's functionality and user experience by implementing updates. I also created scraper robots to collect event data from various sources and update the app's database. This included writing efficient code to handle large volumes of data with accuracy and reliability."
+    ],
+    "imageSrc": "Skills/trendit_img.png",
+    "skills": [
+      "Python",
+      "Firebase",
+      "Web scraping"
+    ]
+  }
+]

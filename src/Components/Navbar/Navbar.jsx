@@ -58,7 +58,7 @@ const Navbar = () => {
             <li><a href="#intro" className="intro-desk" style={{ color: "#5500ff" }}>{"</>"}</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#experience">Knowledge</a></li>
-            <li><a href="#playground">Playground</a></li>
+            {/* <li><a href="#playground">Playground</a></li> */}
             <li><a href="https://github.com/marcelovsk1">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/marceloamaralalves/">LinkedIn</a></li>
 
