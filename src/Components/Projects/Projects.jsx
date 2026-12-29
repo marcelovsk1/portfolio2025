@@ -13,7 +13,7 @@ const ProjectLinks = ({ project, className = "" }) => (
   <div className={`${styles.links} ${className}`}>
     {project.demo && (
       <a href={project.demo} target="_blank" rel="noreferrer" className={styles.link}>
-        Live <span aria-hidden="true">↗</span>
+        Demo <span aria-hidden="true">↗</span>
       </a>
     )}
     {project.github && (

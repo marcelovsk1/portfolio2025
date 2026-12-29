@@ -8,7 +8,7 @@
         "experiences": [
           "Postgraduate program focused on advanced topics such as software architecture, requirements engineering, agile methodologies, quality assurance, security, and IT governance."
         ],
-        "imageSrc": "Skills/usp-logo-0.png"
+        "imageSrc": "Skills/usp-2026.jpg"
     },
     {
         "role": "Software Development Bootcamp",
@@ -31,7 +31,7 @@
         "experiences": [
           "Focused on strategies for scaling businesses and driving user engagement, this MBA enhances my ability to build data-driven software solutions, optimize digital products, and contribute to growth-focused development in tech projects."
         ],
-        "imageSrc": "Skills/pucrs.png"
+        "imageSrc": "Skills/pucrs-2026.jpg"
       },
     {
       "role": "Bachelor of Business Administration - BBA",
@@ -42,6 +42,6 @@
       "experiences": [
         "Provided a strong foundation in business strategy and operations, enhancing my ability to develop software solutions that align with organizational goals and optimize processes."
       ],
-      "imageSrc": "Skills/Brasão_PUCPR.png"
+      "imageSrc": "Skills/pucpr-2026.jpg"
     }
   ]

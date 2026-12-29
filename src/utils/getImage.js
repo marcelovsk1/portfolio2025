@@ -7,19 +7,19 @@ import railsImage from "../Assets/Skills/rails.svg";
 import ruby from "../Assets/Skills/ruby.png";
 import gitImage from "../Assets/Skills/git_icon.png";
 import unityImage from "../Assets/Skills/unity_logo.png";
-import trenditImage from "../Assets/Skills/trendit_img.png";
+import trenditImage from "../Assets/Skills/trendit-2026.jpg";
 import typescript from "../Assets/Skills/typescript_logo.svg.png";
 import openai from "../Assets/Skills/openai.png";
 import evryImage from "../Assets/Skills/evryj.png";
 import liquid from "../Assets/Skills/liquid.png";
-import pucpr from "../Assets/Skills/Brasão_PUCPR.png";
-import pucrs from "../Assets/Skills/pucrs.png";
+import pucpr from "../Assets/Skills/pucpr-2026.jpg";
+import pucrs from "../Assets/Skills/pucrs-2026.jpg";
 import lewagon from "../Assets/Skills/le_wagon.png";
 import revelo from "../Assets/Skills/revelo1.jpg";
 import revelo2 from "../Assets/Skills/revelo.png";
 import abra from "../Assets/Skills/abra.png";
 import usp from "../Assets/Skills/usp-logo-png.png";
-import usp2 from "../Assets/Skills/usp-logo-0.png";
+import usp2 from "../Assets/Skills/usp-2026.jpg";
 import revelo2026 from "../Assets/Skills/revelo-2026.png";
 import evryJewels from "../Assets/Skills/evryjewels.jpeg";
 
@@ -36,18 +36,18 @@ const images = {
   "Skills/ruby.png": ruby,
   "Skills/git_icon.png": gitImage,
   "Skills/unity.svg": unityImage,
-  "Skills/trendit_img.png": trenditImage,
+  "Skills/trendit-2026.jpg": trenditImage,
   "Skills/openai.png": openai,
   "Skills/evryj.png": evryImage,
   "Skills/liquid.png": liquid,
-  "Skills/Brasão_PUCPR.png": pucpr,
-  "Skills/pucrs.png": pucrs,
+  "Skills/pucpr-2026.jpg": pucpr,
+  "Skills/pucrs-2026.jpg": pucrs,
   "Skills/le_wagon.png": lewagon,
   "Skills/revelo1.jpg": revelo,
   "Skills/revelo.png": revelo2,
   "Skills/abra.png": abra,
   "Skills/usp-logo-png.png": usp,
-  "Skills/usp-logo-0.png": usp2,
+  "Skills/usp-2026.jpg": usp2,
   "Skills/revelo-2026.png": revelo2026,
   "Skills/evryjewels.jpeg": evryJewels,
 };

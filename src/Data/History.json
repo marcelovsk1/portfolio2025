@@ -65,16 +65,19 @@
   },
   {
     "role": "Software Developer Intern",
-    "organisation": "Trendit - Top Events Live Ranking",
+    "organisation": "trendIt - AI Platform for Students",
     "location": "Montréal, QC, Canada - Hybrid",
     "startDate": "Dec, 2023",
     "endDate": "Jul, 2024",
     "experiences": [
-      " I developed and improved the app's functionality and user experience by implementing updates. I also created scraper robots to collect event data from various sources and update the app's database. This included writing efficient code to handle large volumes of data with accuracy and reliability."
+      " I developed and improved the app's functionality and user experience by implementing updates. I also created scraper robots to collect event data from various sources and update the app's database. This included writing efficient code to handle large volumes of data with accuracy and reliability.",
+      "I also integrated the ChatGPT (OpenAI) API into the platform to power its AI features, writing and refining prompts to turn the collected data into clear, personalized content and recommendations for students."
     ],
-    "imageSrc": "Skills/trendit_img.png",
+    "imageSrc": "Skills/trendit-2026.jpg",
+    "logoBorder": true,
     "skills": [
       "Python",
+      "OpenAI API",
       "Firebase",
       "Web scraping"
     ]

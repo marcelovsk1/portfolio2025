@@ -141,6 +141,12 @@
   border-radius: 10px;
 }
 
+/* Borda suave opcional ("logoBorder": true no JSON), para logos com fundo branco */
+.logoBorder {
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
 .role {
   margin: 0;
   font-size: 1.25rem;
@@ -166,6 +172,236 @@
   line-height: 1.7;
   color: #333;
   max-width: 75ch;
+}
+
+/* ---------- Aba Playground: grid de cards ---------- */
+.playground {
+  border-top: 3px solid #000;
+  animation: fadeIn 0.35s ease;
+}
+
+/* Filtros por stack */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px 0 0;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 16px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter:hover {
+  border-color: #000;
+  color: #000;
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--sky-strong);
+  outline-offset: 2px;
+}
+
+.filterCount {
+  min-width: 20px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  color: #666;
+  background: #f1f1ef;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.activeFilter,
+.activeFilter:hover {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+/* Contador do filtro ativo com o degradê do céu */
+.activeFilter .filterCount {
+  color: #fff;
+  background: linear-gradient(135deg, #3f9fe2, #52b3ec);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin: 0;
+  padding: 32px 0 0;
+  list-style: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cardImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f4f4f2;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cardImage:hover img {
+  transform: scale(1.04);
+}
+
+.cardImage:focus-visible {
+  outline: 2px solid var(--sky-strong);
+  outline-offset: 3px;
+}
+
+/* Seta que aparece no hover, com o degradê do céu */
+.cardArrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #3f9fe2, #52b3ec 55%, #a9dcf7);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(63, 159, 226, 0.35);
+  opacity: 0;
+  transform: translate(-6px, 6px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cardImage:hover .cardArrow,
+.cardImage:focus-visible .cardArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #000;
+}
+
+.cardYear {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #888;
+}
+
+.cardDescription {
+  margin: 12px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.projectLinks {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.projectLink {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  border-bottom: 1px solid #000;
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.projectLink:hover {
+  color: var(--sky-strong);
+  border-color: var(--sky-strong);
+}
+
+.showMore {
+  display: block;
+  margin: 48px auto 0;
+  padding: 12px 26px;
+  background: none;
+  border: 1px solid #000;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.showMore:hover {
+  background: #000;
+  color: #fff;
+}
+
+.showMore:focus-visible {
+  outline: 2px solid var(--sky-strong);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardImage img,
+  .cardArrow {
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -245,5 +481,66 @@
   .description {
     font-size: 0.95rem;
     line-height: 1.6;
+  }
+
+  .playground {
+    border-top-width: 2px;
+  }
+
+  /* No celular os filtros rolam na horizontal, numa linha só */
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 18px 0 4px;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 7px 12px 7px 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 22px;
+  }
+
+  .cardImage {
+    border-radius: 12px;
+  }
+
+  /* Sem hover no toque: seta sempre visível */
+  .cardArrow {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .cardHeader {
+    margin-top: 16px;
+  }
+
+  .cardTitle {
+    font-size: 1.25rem;
+  }
+
+  .cardDescription {
+    font-size: 0.95rem;
+  }
+
+  .projectLink {
+    font-size: 0.85rem;
+  }
+
+  .showMore {
+    margin-top: 36px;
   }
 }
